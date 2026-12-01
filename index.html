@@ -2,21 +2,109 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#085968" />
+    <title>Sunbeam Shallows · Driftwater</title>
+    <meta
+      name="description"
+      content="Swim through an endless sunlit reef, meet its friendly fish, and request a Christmas tune from the resident trumpeter."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="Sunbeam Shallows · Driftwater" />
+    <meta
+      property="og:description"
+      content="A living, swimmable reef with friendly fish and a little underwater brass music."
+    />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./shell.svg" type="image/svg+xml" />
     <script type="module" src="./src/badge.ts"></script>
     <script type="module" src="./src/main.ts"></script>
   </head>
   <body>
-    <!-- day: the day of December this was made for, 1 to 24. -->
-    <advent-badge day="1"></advent-badge>
-    <main id="app"></main>
+    <main id="reef" aria-label="Sunbeam Shallows, an interactive underwater reef">
+      <canvas
+        id="water"
+        tabindex="0"
+        aria-label="First-person reef. Use W A S D to swim, arrow keys or drag to look, and Q or E to descend or rise."
+      ></canvas>
+      <div class="shade"></div>
+      <header>
+        <div class="brand"><img src="./shell.svg" alt="" />Driftwater</div>
+        <nav aria-label="Reef controls">
+          <button class="nav-button" id="sound" aria-pressed="false" aria-label="Enable sound">
+            <span data-icon="muted"></span><span class="nav-label">Sound off</span>
+          </button>
+          <button class="nav-button" id="help" aria-expanded="false" aria-controls="guide">
+            <span data-icon="gamepad"></span><span class="nav-label">Controls</span>
+          </button>
+          <advent-badge day="1"></advent-badge>
+        </nav>
+      </header>
+      <section id="guide" class="panel" aria-labelledby="guide-title" hidden>
+        <div class="panel-head">
+          <h2 id="guide-title">Dive controls</h2>
+          <button class="close" aria-label="Close controls" data-close>
+            <span data-icon="close"></span>
+          </button>
+        </div>
+        <dl>
+          <div>
+            <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt>
+            <dd>Swim</dd>
+          </div>
+          <div>
+            <dt>Drag / arrow keys</dt>
+            <dd>Look around</dd>
+          </div>
+          <div>
+            <dt><kbd>Q</kbd> / <kbd>E</kbd></dt>
+            <dd>Descend / rise</dd>
+          </div>
+        </dl>
+        <p>
+          On touchscreens, use the swim pad and drag the water to look. Aim up or down to change
+          depth as you swim.
+        </p>
+        <button id="return" class="return">
+          <span data-icon="home"></span>Return to the shallows
+        </button>
+      </section>
+      <div id="speech" role="status" hidden>
+        <div class="speaker"><i></i><span id="speaker"></span></div>
+        <div id="words"></div>
+      </div>
+      <div id="swim-pad" aria-label="Swim pad"><span></span></div>
+      <footer>
+        <div class="location">
+          <div class="eyebrow"><span class="live-dot"></span>Living fishtank</div>
+          <h1>Sunbeam <em>Shallows</em></h1>
+          <div class="telemetry">
+            <span data-icon="depth"></span><span id="depth">3.8 m</span><i></i
+            ><span data-icon="compass"></span><span id="heading">N</span>
+          </div>
+        </div>
+        <button id="call" class="call">
+          <span class="note" data-icon="music"></span
+          ><span id="call-label">Call the trumpeter</span>
+        </button>
+      </footer>
+      <section id="song-menu" class="panel" aria-labelledby="song-title" hidden>
+        <div class="panel-head">
+          <div>
+            <div class="menu-credit">Benny the trumpeter</div>
+            <h2 id="song-title">Pick a carol</h2>
+          </div>
+          <button class="close" data-close aria-label="Close carols">
+            <span data-icon="close"></span>
+          </button>
+        </div>
+        <div id="songs"></div>
+      </section>
+      <div id="error" class="panel" role="alert" hidden>
+        This reef needs WebGL 2. Enable hardware acceleration in your browser and reload to dive in.
+      </div>
+    </main>
   </body>
 </html>

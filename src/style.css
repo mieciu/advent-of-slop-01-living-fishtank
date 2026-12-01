@@ -1,0 +1,479 @@
+@import '@fontsource-variable/dm-sans/wght.css';
+@import '@fontsource/instrument-serif/latin-400.css';
+@import '@fontsource/instrument-serif/latin-400-italic.css';
+:root {
+  color-scheme: dark;
+  font-family: 'DM Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  color: #fff9e9;
+  background: #087f91;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button:focus-visible,
+a:focus-visible,
+canvas:focus-visible {
+  outline: 2px solid #ffdc94;
+  outline-offset: 3px;
+}
+#reef {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+}
+#water,
+.shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#water {
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+#water:active {
+  cursor: grabbing;
+}
+.shade {
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #032f3d71 0,
+    transparent 19%,
+    transparent 66%,
+    #052f3d77 91%,
+    #052b37ad 100%
+  );
+}
+header,
+footer {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  left: clamp(18px, 3.4vw, 60px);
+  right: clamp(18px, 3.4vw, 60px);
+  pointer-events: none;
+}
+header {
+  top: max(22px, env(safe-area-inset-top));
+  z-index: 5;
+}
+.brand {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(24px, 2.3vw, 37px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  text-shadow: 0 1px 14px #002f47a1;
+}
+.brand img {
+  width: 37px;
+  height: 37px;
+  box-shadow: 0 2px 12px #164c4b35;
+  border-radius: 12px;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+button,
+advent-badge,
+.panel {
+  pointer-events: auto;
+}
+.nav-button,
+.call {
+  border: 1px solid #f7fff055;
+  background: rgba(9, 65, 78, 0.53);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.nav-button {
+  border-radius: 24px;
+  padding: 9px 14px;
+}
+.nav-button:hover,
+.nav-button[aria-expanded='true'],
+.call:hover {
+  background: #145665db;
+}
+button [data-icon],
+.telemetry [data-icon] {
+  display: inline-flex;
+}
+svg.icon {
+  width: 17px;
+  height: 17px;
+}
+advent-badge {
+  margin-left: 7px;
+}
+footer {
+  bottom: max(28px, env(safe-area-inset-bottom));
+  align-items: flex-end;
+  z-index: 2;
+}
+.location {
+  text-shadow: 0 2px 16px #0e454f85;
+}
+.eyebrow,
+.speaker,
+.menu-credit {
+  text-transform: uppercase;
+  letter-spacing: 0.19em;
+  font-size: 10px;
+  font-weight: 750;
+}
+.eyebrow {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: #fff0d0;
+}
+.live-dot,
+.speaker i {
+  width: 6px;
+  height: 6px;
+  display: inline-block;
+  background: #ffca81;
+  border-radius: 50%;
+}
+.live-dot {
+  box-shadow: 0 0 0 4px #f4c77822;
+}
+h1 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(44px, 5.75vw, 90px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  margin: 8px 0 12px;
+}
+h1 em {
+  font-weight: 400;
+}
+.telemetry {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.telemetry i {
+  height: 12px;
+  border-left: 1px solid #fff9;
+  margin: 0 4px;
+}
+.telemetry svg.icon {
+  width: 14px;
+  height: 14px;
+}
+.call {
+  border-radius: 30px;
+  padding: 7px 17px 7px 8px;
+  gap: 10px;
+}
+.note {
+  border-radius: 50%;
+  background: #ffcf89;
+  color: #45351e;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+}
+.panel {
+  position: absolute;
+  z-index: 6;
+  border: 1px solid #e6f4df4d;
+  background: #0b414df2;
+  box-shadow: 0 14px 40px #06343e42;
+  color: #fff9e9;
+  border-radius: 18px;
+  padding: 20px;
+  width: min(310px, calc(100% - 36px));
+  backdrop-filter: blur(16px);
+}
+#guide {
+  right: clamp(18px, 3.4vw, 60px);
+  top: 77px;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+h2 {
+  font:
+    400 29px/1.1 'Instrument Serif',
+    Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.close {
+  background: transparent;
+  border: 0;
+  padding: 5px;
+  line-height: 0;
+}
+.panel dl {
+  margin: 15px 0;
+}
+.panel dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #fffae528;
+  padding: 9px 0;
+  font-size: 13px;
+}
+.panel dt {
+  font-weight: 600;
+}
+.panel dd {
+  margin: 0;
+}
+.panel p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d4e5e3;
+}
+.panel kbd {
+  font-family: inherit;
+  font-size: 11px;
+  border: 1px solid #cedfdc50;
+  padding: 2px 4px;
+  border-radius: 4px;
+  margin-right: 2px;
+}
+.return,
+#songs button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: #ffffff13;
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 14px;
+  width: 100%;
+  text-align: left;
+}
+.return:hover,
+#songs button:hover {
+  background: #ffffff28;
+}
+#speech {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 9px));
+  border-radius: 15px 15px 15px 5px;
+  background: #fff9eaf2;
+  color: #253f42;
+  padding: 12px 16px;
+  box-shadow: 0 5px 16px #0648592b;
+  max-width: min(285px, 80vw);
+  width: max-content;
+}
+.speaker {
+  color: #8e5039;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  margin-bottom: 5px;
+}
+.speaker i {
+  background: #e87850;
+}
+.speaker.music {
+  color: #766025;
+}
+.speaker.music i {
+  background: #d5a744;
+}
+#speech:after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 45%;
+  width: 13px;
+  height: 13px;
+  transform: rotate(45deg);
+  background: #fff9ea;
+}
+#words {
+  font:
+    500 15px/1.35 'DM Sans Variable',
+    'Segoe UI',
+    sans-serif;
+}
+#song-menu {
+  right: clamp(18px, 3.4vw, 60px);
+  bottom: 90px;
+}
+.menu-credit {
+  color: #ffd08b;
+  font-size: 9px;
+  margin-bottom: 6px;
+}
+#songs {
+  display: grid;
+  gap: 6px;
+  margin-top: 15px;
+}
+#error {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+#swim-pad {
+  display: none;
+  position: absolute;
+  left: 20px;
+  bottom: 160px;
+  width: 86px;
+  height: 86px;
+  background: #12475459;
+  border: 1px solid #fffff070;
+  border-radius: 50%;
+  touch-action: none;
+  align-items: center;
+  justify-content: center;
+}
+#swim-pad span {
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  background: #fffc;
+  border: 1px solid white;
+  pointer-events: none;
+}
+[hidden] {
+  display: none !important;
+}
+@media (pointer: coarse) {
+  #swim-pad {
+    display: flex;
+  }
+}
+@media (max-width: 700px) {
+  header {
+    top: max(16px, env(safe-area-inset-top));
+  }
+  .brand {
+    gap: 7px;
+  }
+  .brand img {
+    width: 31px;
+    height: 31px;
+  }
+  .nav-label {
+    display: none;
+  }
+  .nav-button {
+    padding: 9px;
+  }
+  nav {
+    gap: 5px;
+  }
+  advent-badge {
+    margin-left: 2px;
+  }
+  footer {
+    bottom: max(19px, env(safe-area-inset-bottom));
+    gap: 7px;
+  }
+  h1 {
+    font-size: clamp(32px, 6.8vw, 46px);
+    margin: 7px 0;
+  }
+  .call {
+    width: 41px;
+    height: 41px;
+    padding: 0;
+    gap: 0;
+  }
+  .call #call-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .eyebrow {
+    font-size: 9px;
+  }
+  .note {
+    width: 28px;
+    height: 28px;
+  }
+  #guide {
+    top: 64px;
+  }
+  #song-menu {
+    bottom: 73px;
+  }
+  #swim-pad {
+    bottom: 117px;
+  }
+  .telemetry {
+    font-size: 11px;
+  }
+  #speech {
+    max-width: 210px;
+    padding: 9px 13px;
+  }
+  #words {
+    font-size: 14px;
+  }
+}
+@media (max-height: 460px) {
+  footer {
+    bottom: 12px;
+  }
+  header {
+    top: 10px;
+  }
+  h1 {
+    font-size: 32px;
+  }
+  .panel {
+    max-height: calc(100dvh - 75px);
+    overflow: auto;
+  }
+  #swim-pad {
+    bottom: 85px;
+  }
+}
